@@ -118,11 +118,13 @@ describe('file checks', () => {
     expect(fileProblem({ name: 'me.png', size: 1000, type: 'image/png' }, ['image/*'], 5)).toBeNull();
     expect(fileProblem({ name: 'x.exe', size: 1000, type: 'application/octet-stream' }, ['pdf', 'png'], 5)).toMatch(/PDF, PNG/);
   });
-  it('stops files over the limit (10 MB unless the field allows more, never over 50 MB)', () => {
+  it('stops files over the limit (10 MB unless the field allows more, never over 500 MB)', () => {
     expect(fileProblem({ name: 'a.pdf', size: 6 * 1024 * 1024, type: 'application/pdf' }, [], 5)).toMatch(/limit is 5 MB/);
     expect(fileProblem({ name: 'a.pdf', size: 11 * 1024 * 1024, type: 'application/pdf' }, [], undefined)).toMatch(/limit is 10 MB/);
     expect(fileProblem({ name: 'pitch.mp4', size: 40 * 1024 * 1024, type: 'video/mp4' }, ['mp4'], 50)).toBeNull();
-    expect(fileProblem({ name: 'pitch.mp4', size: 51 * 1024 * 1024, type: 'video/mp4' }, ['mp4'], 80)).toMatch(/limit is 50 MB/);
+    expect(fileProblem({ name: 'pitch.mp4', size: 51 * 1024 * 1024, type: 'video/mp4' }, ['mp4'], 50)).toMatch(/limit is 50 MB/);
+    expect(fileProblem({ name: 'pitch.mp4', size: 400 * 1024 * 1024, type: 'video/mp4' }, ['mp4'], 500)).toBeNull();
+    expect(fileProblem({ name: 'pitch.mp4', size: 501 * 1024 * 1024, type: 'video/mp4' }, ['mp4'], 900)).toMatch(/limit is 500 MB/);
   });
   it('builds the picker’s accept list', () => {
     expect(acceptAttr(['pdf', '.png', 'image/*'])).toBe('.pdf,.png,image/*');

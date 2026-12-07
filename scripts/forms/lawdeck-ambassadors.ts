@@ -102,8 +102,8 @@ const elements: FormElement[] = [
   el('pitch_video', 'file_upload', {
     field: field('pitch_video', 'Upload your pitch video', {
       required: false,
-      description: 'MP4, MOV or WebM, up to 50 MB. Recording in 720p keeps a one-minute video under the limit.',
-      allowedFileTypes: ['mp4', 'mov', 'webm'], maxFileSizeMB: 50,
+      description: 'MP4, MOV or WebM, up to 500 MB. Keep the page open until it says Uploaded.',
+      allowedFileTypes: ['mp4', 'mov', 'webm'], maxFileSizeMB: 500,
     }),
   }),
   el('pitch', 'website', {
