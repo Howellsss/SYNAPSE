@@ -10,6 +10,7 @@ import { DEFAULT_THEME, type FormDefinition, type FormElement, type FormSection,
 export const FORM_ID = 'd75d756a-ae45-484f-9676-0e660ed33753';
 export const SHORT_PATH = '/lawdeck-ambassadors';
 const SITE = 'https://synapseconnector.com';
+const WHATSAPP_GROUP = 'https://chat.whatsapp.com/HzOb2dvzYxrIBfU4Ia93tE?s=cl&p=i&iam=2';
 const ART = `${SITE}/forms/lawdeck`;
 
 const GOLD = '#E6B54A';
@@ -179,18 +180,21 @@ export function definition(): FormDefinition {
       ...base.settings,
       createContact: true, updateContact: true, autoTags: ['Lawdeck ambassador applicant'],
       successMessage: 'Application received. Thank you!',
+      redirectUrl: WHATSAPP_GROUP,
       submitLabel: 'Submit application',
       presentation: 'one_page', spamProtection: true, rememberRespondent: false,
     },
     notifications: {
       ...base.notifications,
+      // After applying: a moment on the thank-you card, then on to the applicants' WhatsApp group.
       postSubmission: {
         ...base.notifications.postSubmission,
-        type: 'thank_you',
+        type: 'redirect',
+        redirectUrl: WHATSAPP_GROUP,
         thankYouPage: {
           heading: 'Application received',
-          message: 'Thank you for applying to be a Lawdeck Faculty Ambassador. We review every application and will reach out to shortlisted applicants by email and WhatsApp.',
-          imageUrl: null, buttonText: 'Visit mylawdeck.com', buttonLink: 'https://mylawdeck.com',
+          message: 'Thank you for applying to be a Lawdeck Faculty Ambassador. Join the applicants’ WhatsApp group for updates.',
+          imageUrl: null, buttonText: 'Join the WhatsApp group', buttonLink: WHATSAPP_GROUP,
         },
       },
     },
