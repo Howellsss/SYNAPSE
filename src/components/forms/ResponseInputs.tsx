@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { FileText, Loader2, PenLine, RotateCcw, UploadCloud, X } from 'lucide-react';
 import type { FieldDefinition, FormTheme } from '@/lib/form-builder-types';
 import { RADIUS_MAP } from '@/lib/form-builder-types';
-import { acceptAttr, fileProblem, fileSize, MAX_FORM_FILE_MB, uploadFormResponseFile } from '@/lib/form-files';
+import { acceptAttr, DEFAULT_FORM_FILE_MB, fileProblem, fileSize, MAX_FORM_FILE_MB, uploadFormResponseFile } from '@/lib/form-files';
 
 /** A File Upload answer holds one link per line. */
 export const fileLinks = (value: string) => value.split('\n').map((s) => s.trim()).filter(Boolean);
@@ -23,7 +23,7 @@ export function FileUploadInput({ field, value, onChange, theme, formId, disable
   const input = useRef<HTMLInputElement>(null);
   const links = fileLinks(value);
   const multiple = !!field.allowMultipleFiles;
-  const max = Math.min(field.maxFileSizeMB || MAX_FORM_FILE_MB, MAX_FORM_FILE_MB);
+  const max = Math.min(field.maxFileSizeMB || DEFAULT_FORM_FILE_MB, MAX_FORM_FILE_MB);
   const live = !disabled && !!formId;
   // The latest answer, for uploads that finish after another one changed it.
   const latest = useRef(value);

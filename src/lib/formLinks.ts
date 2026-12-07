@@ -1,6 +1,6 @@
 /** Short, friendly addresses for forms: synapseconnector.com/<name> opens the form /f/<id>. */
 export const FORM_LINKS: Record<string, string> = {
-  // Lawdeck · Call for Faculty Ambassadors (scripts/forms/lawdeck-ambassadors.ts).
+  // Lawdeck · Faculty Ambassador application (scripts/forms/lawdeck-ambassadors.ts).
   'lawdeck-ambassadors': 'd75d756a-ae45-484f-9676-0e660ed33753',
 };
 
