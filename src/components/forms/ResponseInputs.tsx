@@ -8,7 +8,7 @@ import { acceptAttr, DEFAULT_FORM_FILE_MB, fileProblem, fileSize, MAX_FORM_FILE_
 export const fileLinks = (value: string) => value.split('\n').map((s) => s.trim()).filter(Boolean);
 const nameFromLink = (url: string) => decodeURIComponent(url.split('/').pop() ?? 'file');
 
-type Upload = { key: string; name: string; size: number; progress: 'sending' | 'error'; error?: string };
+type Upload = { key: string; name: string; size: number; progress: 'sending' | 'error'; error?: string; pct?: number };
 
 /**
  * File Upload: click or drop files; each goes up straight away (with its name and size shown),
@@ -37,7 +37,8 @@ export function FileUploadInput({ field, value, onChange, theme, formId, disable
       const problem = fileProblem(file, field.allowedFileTypes, field.maxFileSizeMB);
       if (problem) { setUploads((u) => [...u, { key, name: file.name, size: file.size, progress: 'error', error: problem }]); continue; }
       setUploads((u) => [...u.filter((x) => x.progress !== 'error'), { key, name: file.name, size: file.size, progress: 'sending' }]);
-      uploadFormResponseFile(formId!, file, file.name).then((url) => {
+      const onProgress = (f: number) => setUploads((u) => u.map((x) => (x.key === key ? { ...x, pct: Math.round(f * 100) } : x)));
+      uploadFormResponseFile(formId!, file, file.name, onProgress).then((url) => {
         setUploads((u) => u.filter((x) => x.key !== key));
         onChange(multiple ? [...fileLinks(latest.current), url].join('\n') : url);
       }).catch((e: Error) => {
@@ -75,7 +76,7 @@ export function FileUploadInput({ field, value, onChange, theme, formId, disable
           <span className="min-w-0 flex-1">
             <span className="block truncate text-sm font-medium" style={{ color: theme.colors.bodyText }}>{'url' in item ? nameFromLink(item.url!) : item.up!.name}</span>
             <span className="block text-xs" style={{ color: 'up' in item && item.up?.error ? theme.colors.error : theme.colors.mutedText }}>
-              {'url' in item ? 'Uploaded' : item.up!.progress === 'sending' ? `Uploading · ${fileSize(item.up!.size)}` : item.up!.error}
+              {'url' in item ? 'Uploaded' : item.up!.progress === 'sending' ? `Uploading${item.up!.pct ? ` ${item.up!.pct}%` : ''} · ${fileSize(item.up!.size)}${item.up!.size > 50 * 1024 * 1024 ? ' · keep this page open' : ''}` : item.up!.error}
             </span>
           </span>
           {('url' in item || item.up?.progress === 'error') && (
