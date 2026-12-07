@@ -90,7 +90,7 @@ const elements: FormElement[] = [
     }),
   }),
   el('features_intro', 'text', { content: { text: 'Your three best Lawdeck features' }, style: { fontSize: '14px', fontWeight: 'semibold', textColor: INK } }),
-  el('feature1', 'text_field', { style: { width: 'third' }, field: field('feature1', '1st', { placeholder: 'e.g. Past questions' }) }),
+  el('feature1', 'text_field', { style: { width: 'third' }, field: field('feature1', '1st', { placeholder: 'e.g. MCQs' }) }),
   el('feature2', 'text_field', { style: { width: 'third' }, field: field('feature2', '2nd', { placeholder: 'Your second pick' }) }),
   el('feature3', 'text_field', { style: { width: 'third' }, field: field('feature3', '3rd', { placeholder: 'Your third pick' }) }),
 
