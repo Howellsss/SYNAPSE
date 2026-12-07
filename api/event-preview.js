@@ -52,8 +52,8 @@ export function withEventTags(html, e, url, plain = false) {
 // Short form links (src/lib/formLinks.ts) get their own card.
 const FORM_PAGES = {
   'lawdeck-ambassadors': {
-    title: 'Call for Faculty Ambassadors · Lawdeck',
-    description: 'Be the face of Lawdeck in your university. Earn on every student who joins through you, get Lawdeck at half the price and a certificate of recognition. Only 20 places left.',
+    title: 'Faculty Ambassador Application · Lawdeck',
+    description: 'Application form. Be the face of Lawdeck in your university. Earn on every student who joins through you, get Lawdeck at half the price and a certificate of recognition. Only 20 places left.',
     image: '/forms/lawdeck/og.jpg',
     site: 'Lawdeck',
   },

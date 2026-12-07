@@ -258,7 +258,7 @@ function ElementSettings({ element, quiz, onUpdateElementField, onUpdateElementC
           <Field label="Allowed types" hint="Comma separated, e.g. pdf, jpg, png. Leave empty for any file.">
             <input className={inputCls} value={(f.allowedFileTypes || []).join(', ')} onChange={(e) => setF({ allowedFileTypes: e.target.value.split(',').map((x) => x.trim().replace(/^\./, '')).filter(Boolean) })} placeholder="pdf, jpg, png" />
           </Field>
-          <Field label="Largest file (MB, up to 10)"><input type="number" min={1} max={10} className={inputCls} value={f.maxFileSizeMB ?? 10} onChange={(e) => setF({ maxFileSizeMB: Math.min(10, Math.max(1, Number(e.target.value) || 10)) })} /></Field>
+          <Field label="Largest file (MB, up to 50 for videos)"><input type="number" min={1} max={50} className={inputCls} value={f.maxFileSizeMB ?? 10} onChange={(e) => setF({ maxFileSizeMB: Math.min(50, Math.max(1, Number(e.target.value) || 10)) })} /></Field>
           <SwitchRow label="More than one file" checked={!!f.allowMultipleFiles} onChange={(v) => setF({ allowMultipleFiles: v })} />
         </Group>
       )}

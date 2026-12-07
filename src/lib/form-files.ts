@@ -7,7 +7,9 @@ import { supabase } from '@/lib/supabase';
  * - responses/<form>/…    files and signatures people send with a form.
  */
 export const FORM_FILES_BUCKET = 'form-files';
-export const MAX_FORM_FILE_MB = 10;
+/** A File Upload field takes up to 10 MB unless it says otherwise; never more than 50 MB (a short video). */
+export const DEFAULT_FORM_FILE_MB = 10;
+export const MAX_FORM_FILE_MB = 50;
 
 const IMAGE_TYPES = ['image/png', 'image/jpeg', 'image/gif', 'image/webp', 'image/svg+xml', 'image/avif'];
 
@@ -28,7 +30,7 @@ export function fileSize(bytes: number): string {
  * (`pdf`, `.jpg`, `image/*` all work) and it isn't too big. Returns the problem, or null.
  */
 export function fileProblem(file: { name: string; size: number; type: string }, allowed: string[] | undefined, maxMB: number | undefined): string | null {
-  const limit = Math.min(maxMB && maxMB > 0 ? maxMB : MAX_FORM_FILE_MB, MAX_FORM_FILE_MB);
+  const limit = Math.min(maxMB && maxMB > 0 ? maxMB : DEFAULT_FORM_FILE_MB, MAX_FORM_FILE_MB);
   if (file.size > limit * 1024 * 1024) return `That file is ${fileSize(file.size)}. The limit is ${limit} MB.`;
   const list = (allowed ?? []).map((a) => a.trim().toLowerCase().replace(/^\./, '')).filter(Boolean);
   if (!list.length) return null;
@@ -63,7 +65,7 @@ async function put(path: string, body: Blob, contentType: string): Promise<strin
 /** An image for the builder (an Image or Logo element, a background). Returns its link. */
 export async function uploadFormImage(workspaceId: string, file: File): Promise<string> {
   if (!IMAGE_TYPES.includes(file.type)) throw new Error('Choose a picture: PNG, JPG, GIF, WebP or SVG.');
-  if (file.size > MAX_FORM_FILE_MB * 1024 * 1024) throw new Error(`Pictures can be up to ${MAX_FORM_FILE_MB} MB.`);
+  if (file.size > DEFAULT_FORM_FILE_MB * 1024 * 1024) throw new Error(`Pictures can be up to ${DEFAULT_FORM_FILE_MB} MB.`);
   return put(`assets/${workspaceId}/${randomName()}.${safeExt(file.name, 'png')}`, file, file.type);
 }
 
