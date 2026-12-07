@@ -19,6 +19,7 @@ import { LoadingSpinner } from '@/components/ui/States';
 import { SpaceDockContext, type SpaceDock } from '@/context/SpaceDockContext';
 import { cn } from '@/lib/utils';
 import { publicEventsPath } from '@/lib/eventPaths';
+import { formFromShortLink } from '@/lib/formLinks';
 
 // Each page is its own download, fetched when it's first opened (the sign-in and home pages come
 // with the app), so opening SYNAPSE doesn't wait for every feature's code.
@@ -121,7 +122,7 @@ function AppContent() {
 
   const authPath = path === '/signin' || path === '/signup';
   // A form or survey to fill in: /f/<id> (older shared links: /forms/<id>). Open to everyone.
-  const publicFormId = (path.match(/^\/f\/([0-9a-f-]{36})(?:[/?]|$)/i) ?? path.match(/^\/forms\/([0-9a-f-]{36})(?:\?|$)/i))?.[1] ?? null;
+  const publicFormId = (path.match(/^\/f\/([0-9a-f-]{36})(?:[/?]|$)/i) ?? path.match(/^\/forms\/([0-9a-f-]{36})(?:\?|$)/i))?.[1] ?? formFromShortLink(path);
   // Public events pages: /e, /e/<slug>, /e/ticket/<token>. Open to everyone, signed in or not.
   const eventsPath = publicEventsPath(path);
   const isPublicEvents = !!eventsPath;

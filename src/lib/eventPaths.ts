@@ -3,6 +3,7 @@
   registration type's form). Older links with /e/ in front still open, and are tidied to the short
   address. Words the app itself uses (dashboard, events, signin, …) can never be an event's address.
 */
+import { FORM_LINKS } from './formLinks';
 
 /** First parts of an address that belong to the app, never to an event. */
 export const RESERVED_SLUGS = new Set([
@@ -11,6 +12,7 @@ export const RESERVED_SLUGS = new Set([
   'recordings', 'characters', 'ai-hub', 'settings', 'rooms', 'streams', 'meetings', 'webinars',
   'conversations', 'media-library', 'workspace', 'workspaces', 'book', 'group', 'invite', 'join', 'live',
   'check-in', 'ticket', 'door', 'new', 'admin', 'about', 'help', 'login', 'logout', 'register',
+  ...Object.keys(FORM_LINKS),
 ]);
 
 export const isReservedSlug = (slug: string) => RESERVED_SLUGS.has(slug.toLowerCase());
