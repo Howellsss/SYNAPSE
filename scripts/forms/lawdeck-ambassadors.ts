@@ -180,20 +180,20 @@ export function definition(): FormDefinition {
       ...base.settings,
       createContact: true, updateContact: true, autoTags: ['Lawdeck ambassador applicant'],
       successMessage: 'Application received. Thank you!',
-      redirectUrl: WHATSAPP_GROUP,
+      redirectUrl: null,
       submitLabel: 'Submit application',
       presentation: 'one_page', spamProtection: true, rememberRespondent: false,
     },
     notifications: {
       ...base.notifications,
-      // After applying: a moment on the thank-you card, then on to the applicants' WhatsApp group.
+      // After applying: the thank-you card, with a button to the applicants' WhatsApp group (they tap it).
       postSubmission: {
         ...base.notifications.postSubmission,
-        type: 'redirect',
-        redirectUrl: WHATSAPP_GROUP,
+        type: 'thank_you',
+        redirectUrl: null,
         thankYouPage: {
           heading: 'Application received',
-          message: 'Thank you for applying to be a Lawdeck Faculty Ambassador. Join the applicants’ WhatsApp group for updates.',
+          message: 'Thank you for applying to be a Lawdeck Faculty Ambassador. Tap below to join the applicants’ WhatsApp group for updates.',
           imageUrl: null, buttonText: 'Join the WhatsApp group', buttonLink: WHATSAPP_GROUP,
         },
       },
