@@ -26,9 +26,9 @@ export function placeText(e) {
 }
 
 /** Swaps the homepage's title, description, image and address for the event's. */
-export function withEventTags(html, e, url) {
+export function withEventTags(html, e, url, plain = false) {
   const title = [e.title, e.tagline].filter(Boolean).join(' · ');
-  const desc = [whenText(e), placeText(e)].filter(Boolean).join(' · ') + (e.summary ? '. ' + e.summary : '');
+  const desc = plain ? (e.summary || '') : [whenText(e), placeText(e)].filter(Boolean).join(' · ') + (e.summary ? '. ' + e.summary : '');
   const img = e.cover_url || '';
   const set = (re, value) => { html = html.replace(re, (m, a, b) => a + esc(value) + b); };
   set(/(<title>)[^<]*(<\/title>)/, title);
@@ -49,6 +49,20 @@ export function withEventTags(html, e, url) {
   return html;
 }
 
+// Short form links (src/lib/formLinks.ts) get their own card.
+const FORM_PAGES = {
+  'lawdeck-ambassadors': {
+    title: 'Call for Faculty Ambassadors · Lawdeck',
+    description: 'Be the face of Lawdeck in your university. Earn on every student who joins through you, get Lawdeck at half the price and a certificate of recognition. Only 20 places left.',
+    image: '/forms/lawdeck/og.jpg',
+    site: 'Lawdeck',
+  },
+};
+
+export function withPageTags(html, page, url, origin) {
+  return withEventTags(html, { title: page.title, summary: page.description, cover_url: origin + page.image, organiser_name: page.site, mode: 'online', starts_at: null }, url, true);
+}
+
 export default async function handler(req, res) {
   const host = req.headers['x-forwarded-host'] || req.headers.host || 'synapseconnector.com';
   const origin = 'https://' + host;
@@ -58,6 +72,12 @@ export default async function handler(req, res) {
     html = await (await fetch(origin + '/index.html', { headers: { 'user-agent': 'synapse-preview' } })).text();
   } catch {
     res.statusCode = 302; res.setHeader('Location', origin + '/'); return res.end();
+  }
+  if (FORM_PAGES[slug]) {
+    html = withPageTags(html, FORM_PAGES[slug], origin + '/' + slug, origin);
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=300, stale-while-revalidate=600');
+    return res.end(html);
   }
   try {
     const r = await fetch(SUPABASE_URL + '/rest/v1/rpc/public_event', {

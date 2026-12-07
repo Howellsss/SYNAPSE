@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import type { FormDefinition, Viewport } from '@/lib/form-builder-types';
+import { webFontsHref, type FormDefinition, type Viewport } from '@/lib/form-builder-types';
 import {
   finalAnswers, nextStep, runLogic, scoreLabel, scoreQuiz, stepErrors, stepsOf,
   type Answers, type FormKind, type PaymentDue, type QuizScore,
@@ -51,6 +51,7 @@ export function FormPlayer({ definition, formName, formDescription, kind, viewpo
   /** On a stage, fill the column it's given (an event's registration page). */
   panel?: boolean;
 }) {
+  useWebFonts(webFontsHref(definition.theme));
   const steps = useMemo(() => stepsOf(definition, kind), [definition, kind]);
   const [answers, setAnswers] = useState<Answers>(() => {
     const out: Answers = { ...(initialAnswers ?? {}) };
@@ -208,7 +209,7 @@ export function FormPlayer({ definition, formName, formDescription, kind, viewpo
     hidden: state.hidden, required: state.required, errors,
     canGoBack: history.length > 0 && definition.settings.allowBackNavigation !== false,
     isLast: isLast || !!state.disqualify, busy,
-    submitLabel: kind === 'survey' ? 'Finish' : 'Submit',
+    submitLabel: definition.settings.submitLabel?.trim() || (kind === 'survey' ? 'Finish' : 'Submit'),
     autoComplete: definition.settings.disableAutofill ? 'off' : 'on',
     onPicked,
     formId,
@@ -354,4 +355,16 @@ function SuccessMark() {
       </svg>
     </div>
   );
+}
+
+/** Fetches the web fonts a form's look uses (Montserrat, Poppins…), once per page. */
+function useWebFonts(href: string | null) {
+  useEffect(() => {
+    if (!href || document.querySelector(`link[data-form-fonts="${href}"]`)) return;
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = href;
+    link.dataset.formFonts = href;
+    document.head.appendChild(link);
+  }, [href]);
 }

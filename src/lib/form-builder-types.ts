@@ -394,6 +394,8 @@ export interface FormSettings {
   autoTags: string[];
   successMessage: string;
   redirectUrl: string | null;
+  /** The submit button's words ("Submit application"); Submit when empty. */
+  submitLabel?: string;
   showProgressBar: boolean;
   allowBackNavigation: boolean;
   /**
@@ -697,6 +699,9 @@ export const DEFAULT_THEME: FormTheme = {
 
 export const FONT_LIBRARY: { label: string; value: string; category: string }[] = [
   { label: 'Inter', value: 'Inter, system-ui, sans-serif', category: 'Sans Serif' },
+  { label: 'Montserrat', value: 'Montserrat, system-ui, sans-serif', category: 'Sans Serif' },
+  { label: 'Poppins', value: 'Poppins, system-ui, sans-serif', category: 'Sans Serif' },
+  { label: 'Playfair Display', value: "'Playfair Display', Georgia, serif", category: 'Serif' },
   { label: 'System UI', value: 'system-ui, sans-serif', category: 'Sans Serif' },
   { label: 'Arial', value: 'Arial, sans-serif', category: 'Sans Serif' },
   { label: 'Helvetica', value: 'Helvetica, Arial, sans-serif', category: 'Sans Serif' },
@@ -708,6 +713,20 @@ export const FONT_LIBRARY: { label: string; value: string; category: string }[] 
   { label: 'Tahoma', value: 'Tahoma, sans-serif', category: 'Sans Serif' },
   { label: 'Trebuchet MS', value: "'Trebuchet MS', sans-serif", category: 'Sans Serif' },
 ];
+
+/** Web fonts a form can use that are fetched when a form needs them (the rest are on every device). */
+export const WEB_FONTS: Record<string, string> = {
+  Montserrat: 'Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500;1,600',
+  Poppins: 'Poppins:wght@400;500;600;700',
+  'Playfair Display': 'Playfair+Display:ital,wght@0,500;0,700;1,500',
+};
+
+/** The Google Fonts link for the web fonts a theme uses, or null when it uses none. */
+export function webFontsHref(theme: Pick<FormTheme, 'typography' | 'buttonStyle'>): string | null {
+  const stacks = [theme.typography.primaryFont, theme.typography.headingFont, theme.typography.bodyFont, theme.buttonStyle.font].join(',');
+  const families = Object.keys(WEB_FONTS).filter((f) => stacks.includes(f));
+  return families.length ? `https://fonts.googleapis.com/css2?${families.map((f) => `family=${WEB_FONTS[f]}`).join('&')}&display=swap` : null;
+}
 
 // ============================================================
 // RADIUS / SHADOW MAPS

@@ -23,3 +23,13 @@ describe('event addresses', () => {
     expect(shortEventPath('/e')).toBeNull();
   });
 });
+
+describe('short form links', async () => {
+  const { formFromShortLink } = await import('./formLinks');
+  it('opens the Lawdeck application form, and never as an event', () => {
+    expect(formFromShortLink('/lawdeck-ambassadors')).toBe('d75d756a-ae45-484f-9676-0e660ed33753');
+    expect(formFromShortLink('/lawdeck-ambassadors?source=flyer')).toBe('d75d756a-ae45-484f-9676-0e660ed33753');
+    expect(formFromShortLink('/unscathed')).toBeNull();
+    expect(eventRootPath('/lawdeck-ambassadors')).toBeNull();
+  });
+});
